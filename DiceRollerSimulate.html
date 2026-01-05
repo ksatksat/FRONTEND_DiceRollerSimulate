@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dice Roller</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-image: url('img/fossil-500-mm-architextures.jpg');
+      background-repeat: repeat;
+    }
+
+    input,
+    button {
+      margin: 5px 0;
+      font-size: 1em;
+    }
+
+    button{
+      background-color: rgb(151, 255, 255);
+      border-radius: 6px;
+      padding: 8px 16px;
+      color: black;
+    }
+
+    button:hover{
+      background-color: rgb(0, 52, 52);
+      color: antiquewhite;
+    }
+
+    #results {
+      margin-top: 10px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      margin: 15px 35px;
+    }
+
+    .container{
+      background-color: rgb(236, 223, 255);
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      padding: 35px 35px;
+      border-radius: 10px;
+      box-shadow: 8px 8px rgba(56, 28, 18,0.5);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Dice Roller</h1>
+    <label>
+      Number of dice: <input type="number" id="diceCount" min="1" value="1">
+    </label><br>
+    <label>
+      Sides per die: <input type="number" id="sideCount" min="2" value="6">
+    </label><br>
+    <button id="rollBtn">Roll Dice</button>
+    <div id="results"></div>
+  </div>
+  
+
+  <script>
+    document.getElementById('rollBtn').addEventListener('click', function () {
+      const numDice = parseInt(document.getElementById('diceCount').value, 10);
+      const sides = parseInt(document.getElementById('sideCount').value, 10);
+      if (isNaN(numDice) || numDice < 1) {
+        alert('Enter a valid number of dice (>=1).');
+        return;
+      }
+      if (isNaN(sides) || sides < 2) {
+        alert('Enter a valid number of sides (>=2).');
+        return;
+      }
+
+      let rolls = [];
+      let total = 0;
+      for (let i = 0; i < numDice; i++) {
+        const roll = Math.floor(Math.random() * sides) + 1;
+        rolls.push(roll);
+        total += roll;
+      }
+
+      const output = [];
+      rolls.forEach((r, i) => output.push(`Roll ${i + 1}: ${r}`));
+      /*In JavaScript, output.push refers to using the push() method 
+      on a variable named output, which is expected to be an array. 
+      The push() method is a built-in Array method used to add one 
+      or more elements to the end of an array.*/
+      output.push('=============');/*просто разделитель добавить в конец переменной массив строк output*/
+      output.push(`All rolls: ${rolls.join(', ')}`);
+      output.push(`Total: ${total}`);
+      /*Finds the <pre> or <div id="results"> (where you show results).
+      Sets its textContent to the joined output 
+      lines, using \n to break into separate lines.*/
+      document.getElementById('results').textContent = output.join('\n');
+    });
+    /*1 - в начале выбирается колическтво кубиков. например - 1
+    2 - втроым выбирается количество сторон кубика. например стандартный у него 6 сторон
+    3 - загадывается результат
+    4 - потом осуществляеся бросок кубика или кубиков - угадал победил.
+    */
+  </script>
+</body>
+
+</html>
